@@ -1,27 +1,49 @@
-# cheikh-ahmad-al-nour-showcase
-Lectures app with 6,000+ active users on Google Play. react-native expo android audio sqlite admob mobile-app
-# Cheikh Ahmad Al-Nour — Lectures App
+<div align="center">
 
-> A mobile app giving access to the lectures of Sheikh Ahmad Al-Nour.
+<img src="assets/cheikh-ahmad-portrait.jpg" width="140" alt="Sheikh Ahmad Al-Nour">
 
-[![Google Play](https://img.shields.io/badge/Google_Play-Download-34A853?style=for-the-badge&logo=google-play&logoColor=white)]([LIEN_GOOGLE_PLAY])
+# الشيخ أحمد النور · Cheikh Ahmad Al-Nour
 
-**Status:** 🟢 Live on Google Play · 6,000+ active users · 4.8★
+**Mobile app for the lectures and book of Sheikh Ahmad Al-Nour Muhammad Al-Halwa.**
+Stream or download the audio lessons, read and search the book, in Arabic, French and English.
 
-## Screenshots
+[![Google Play](https://img.shields.io/badge/Google_Play-Download-34A853?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.nourtd1.cheikhahmadalnour)
 
-<img src="assets/1.png" width="200"> <img src="assets/2.png" width="200"> <img src="assets/3.png" width="200">
+**Status:** 🟢 Live on Google Play · 8,000+ users · 4.8★
+
+</div>
 
 ## Features
 
-- [FONCTIONNALITÉS : lecture audio, catégories, recherche, téléchargement... À COMPLÉTER]
-- Ad-based monetization
-- Production monitoring and crash reporting
-- Arabic RTL support [À CONFIRMER]
+- **Audio lessons:** browse, search, stream and download the courses (general lessons and the Daris series)
+- **Audio player:** playback controls, fast forward and rewind, background playback
+- **Book reader:** full-text search, chapter navigation, highlights and saved reading progress
+- **Offline mode:** downloaded lessons and the book stay available without a connection
+- **Advanced search:** by keyword, category or date
+- **Favorites and downloads** in one place
+- **Daily practice:** the 99 Names of Allah and a digital tasbih
+- **Three languages:** Arabic (RTL), French and English, switchable in the app
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Mobile app<br/>React Native + Expo] -->|stream| S[Supabase Storage<br/>audio-courses bucket]
+    A --> D[(Supabase Postgres<br/>lesson metadata)]
+    A --> L[(On-device storage<br/>downloads · favorites · progress)]
+    A --> N[Push notifications]
+```
+
+## Engineering decisions
+
+- **Content clarity over decoration:** a calm interface built for daily, repeated listening.
+- **Lightweight build** so the app runs well on the low-end Android phones most listeners use.
+- **Audio in Supabase Storage** with metadata in Postgres, so new lessons are published without an app update.
+- **Downloads for offline listening**, because data is expensive and connections are unreliable for much of the audience.
 
 ## Tech stack
 
-React Native · Expo · TypeScript · SQLite · Sentry · Google AdMob
+React Native · Expo · Supabase (Storage, PostgreSQL) · expo-audio · Firebase · i18n with Arabic RTL
 
 ## Maintenance
 
@@ -29,6 +51,8 @@ The app is maintained under a formal maintenance agreement: bug fixes, store upd
 
 ## My role
 
-Design, development, publication and ongoing maintenance.
+Design, development, Google Play publication and ongoing maintenance.
 
-> Source code is private. Contact me for a technical walkthrough: nourdevtd@gmail.com
+---
+
+> Source code is private. Contact me for a technical walkthrough: **nourdevtd@gmail.com** · [Portfolio](https://nourdevtd.chariinfo.com/)
